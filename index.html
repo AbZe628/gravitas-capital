@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gravitas Capital — Executive Summary</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+    :root{
+      --bg: #0b1020;
+      --bg2:#0a0a0a;
+      --card:#0f172a;
+      --paper:#ffffff;
+      --text:#0b1220;
+      --muted:#5b6476;
+      --muted2:#9aa3b2;
+      --border:#e5e7eb;
+      --brand1:#6366f1;
+      --brand2:#a855f7;
+      --good:#22c55e;
+      --warn:#eab308;
+      --bad:#ef4444;
+      --shadow: 0 18px 55px rgba(2,6,23,.18);
+      --radius: 16px;
+      --radius2: 22px;
+      --max: 1120px;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    body{
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: #f6f7fb;
+      line-height: 1.55;
+    }
+    a{ color: var(--brand1); text-decoration: none; font-weight: 650; }
+    a:hover{ text-decoration: underline; }
+
+    /* Layout */
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: 18px; }
+    .section{ margin: 18px 0; }
+
+    /* Top Bar */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(246,247,251,0.78);
+      border-bottom: 1px solid rgba(229,231,235,0.7);
+    }
+    .topbar .wrap{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 12px 18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight: 850;
+      letter-spacing: -0.8px;
+    }
+    .brand-badge{
+      width: 12px; height: 12px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand1), var(--brand2));
+      box-shadow: 0 0 0 4px rgba(99,102,241,.12);
+    }
+    .nav{
+      display:flex; gap: 14px; flex-wrap: wrap;
+      font-size: 13px; color: var(--muted);
+    }
+    .nav a{ color: var(--muted); font-weight: 650; }
+    .nav a:hover{ color: var(--text); text-decoration:none; }
+
+    /* Hero */
+    .hero{
+      border-radius: var(--radius2);
+      overflow:hidden;
+      background: radial-gradient(800px 420px at 80% 10%, rgba(168,85,247,0.25), transparent 60%),
+                  radial-gradient(700px 400px at 10% 90%, rgba(99,102,241,0.22), transparent 55%),
+                  linear-gradient(135deg, #0a0a0a 0%, #0b1020 55%, #101a34 100%);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+    .hero-inner{
+      padding: 26px 22px;
+    }
+
+    .kicker{
+      display:inline-flex;
+      gap: 10px;
+      align-items:center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.9);
+    }
+    .dot{
+      width: 8px; height: 8px; border-radius: 999px;
+      background: rgba(239,68,68,0.9);
+      box-shadow: 0 0 0 6px rgba(239,68,68,0.15);
+    }
+
+    .hero h1{
+      margin-top: 14px;
+      font-size: clamp(28px, 4.4vw, 48px);
+      letter-spacing: -1.2px;
+      line-height: 1.08;
+      font-weight: 900;
+    }
+    .hero h1 span{
+      background: linear-gradient(135deg, var(--brand1) 0%, var(--brand2) 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .hero p{
+      margin-top: 12px;
+      max-width: 820px;
+      color: rgba(255,255,255,0.82);
+      font-size: clamp(14px, 2.0vw, 18px);
+    }
+
+    .hero-grid{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .hero-card{
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .hero-card b{ color: #fff; }
+    .hero-card .small{ color: rgba(255,255,255,0.74); font-size: 13px; margin-top: 6px; }
+
+    /* Cards & grids */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card{
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 1px 0 rgba(17,24,39,0.03);
+    }
+    .card h2{
+      font-size: 18px;
+      letter-spacing: -0.4px;
+      margin-bottom: 10px;
+    }
+    .card h3{
+      font-size: 15px;
+      margin: 12px 0 6px;
+      color: #111827;
+    }
+    .muted{ color: var(--muted); }
+    .fine{ font-size: 13px; color: var(--muted); }
+
+    .pill-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 10px; }
+    .pill{
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #2b2f7f;
+      border: 1px solid rgba(99,102,241,0.22);
+      font-weight: 700;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat{
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+    }
+    .stat .val{
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      font-size: 26px;
+      color: #1f2a5b;
+    }
+    .stat .lab{
+      font-size: 12px;
+      color: #4b5563;
+      margin-top: 4px;
+    }
+
+    ul{ margin: 10px 0 0 18px; }
+    li{ margin: 8px 0; color: var(--muted); }
+    .bold{ color:#111827; font-weight: 750; }
+
+    .callout{
+      border-left: 4px solid var(--brand1);
+      background: #f5f3ff;
+      padding: 14px;
+      border-radius: 14px;
+      margin-top: 12px;
+      color: #2c2758;
+    }
+
+    .warning{
+      border-left: 4px solid var(--warn);
+      background: #fefce8;
+      padding: 14px;
+      border-radius: 14px;
+      margin-top: 12px;
+      color: #3c2f0a;
+    }
+
+    /* Partner block */
+    .partner{
+      display:flex;
+      gap: 14px;
+      align-items:flex-start;
+    }
+    .avatar{
+      width: 78px; height: 78px;
+      border-radius: 16px;
+      overflow:hidden;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      flex: 0 0 auto;
+    }
+    .avatar img{
+      width:100%; height:100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    /* Footer CTA */
+    .cta{
+      border-radius: var(--radius2);
+      background: linear-gradient(135deg, #0f172a 0%, #111827 60%, #0b1020 100%);
+      color: white;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .cta h2{ color:#fff; margin-bottom: 6px; }
+    .cta p{ color: rgba(255,255,255,0.78); }
+    .cta .row{
+      display:flex; flex-wrap:wrap;
+      gap: 12px;
+      margin-top: 12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand1), var(--brand2));
+      color:white;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      border: 0;
+      text-decoration:none !important;
+    }
+    .btn.secondary{
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* Responsive: tablet/laptop */
+    @media (min-width: 800px){
+      .hero-inner{ padding: 34px 34px; }
+      .hero-grid{ grid-template-columns: 1.2fr 0.8fr; }
+      .grid{ grid-template-columns: 1fr 1fr; }
+      .stats{ grid-template-columns: 1fr 1fr 1fr; }
+    }
+    @media (min-width: 1024px){
+      .grid.three{ grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    /* Print */
+    @media print{
+      .topbar{ display:none; }
+      body{ background: #fff; }
+      .hero, .cta{ box-shadow: none; }
+      .wrap{ max-width: 100%; padding: 0; }
+      .section{ margin: 10px 0; }
+      a{ color:#111827; text-decoration: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <span class="brand-badge"></span>
+        <span>Gravitas Capital</span>
+      </div>
+      <div class="nav">
+        <a href="#overview">Overview</a>
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#business">Business</a>
+        <a href="#partners">Partners</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- HERO -->
+    <div class="section hero" id="overview">
+      <div class="hero-inner">
+        <div class="kicker">
+          <span class="dot"></span>
+          <span>Confidential Executive Summary · Dec 2025</span>
+        </div>
+
+        <h1>The <span>Aladdin</span> of On-Chain Capital</h1>
+        <p>
+          Gravitas Capital is building a <b>universal capital flow layer</b> for the modular blockchain era —
+          deterministic, atomic, and programmable movement of liquidity positions and strategies across <b>EVM L2/L3s</b> and DEXs.
+        </p>
+
+        <div class="hero-grid">
+          <div class="hero-card">
+            <b>One-liner</b>
+            <div class="small">
+              “The infrastructure that makes fragmented liquidity behave like one coordinated capital network —
+              across rollups, DEXs, vaults, and autonomous agents.”
+            </div>
+            <div class="pill-row">
+              <span class="pill">Infrastructure Layer</span>
+              <span class="pill">Deterministic Policies</span>
+              <span class="pill">Atomic Execution</span>
+              <span class="pill">Multi-chain / L3-ready</span>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <b>Near-term focus</b>
+            <div class="small">
+              Audit-ready mainnet track (Q1–Q2 2026) + first partner integrations.
+              Initial beachhead can be Arbitrum, but the core design is <b>multi-chain</b> from day one.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- QUICK STATS -->
+    <div class="section card">
+      <h2>Market reality</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="val">$150B+</div>
+          <div class="lab">L2/L3 TVL (fragmented across rollups)</div>
+        </div>
+        <div class="stat">
+          <div class="val">40+</div>
+          <div class="lab">Active L2/L3 environments (and growing)</div>
+        </div>
+        <div class="stat">
+          <div class="val">0</div>
+          <div class="lab">Universal capital orchestration standard</div>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="bold">Point:</span> DeFi has execution venues. It does not have a shared, standardized rail for
+        capital movement + policy-based reallocation across venues.
+      </div>
+    </div>
+
+    <!-- PROBLEM -->
+    <div class="section grid" id="problem">
+      <div class="card">
+        <h2>The problem</h2>
+        <p class="muted">
+          Modular blockchains created a capital fragmentation problem. Liquidity is everywhere —
+          but capital is still operationally “manual”, slow, and non-programmable at the protocol level.
+        </p>
+        <ul>
+          <li><span class="bold">Static positions:</span> capital can’t react to changing yield/volume conditions</li>
+          <li><span class="bold">Operational friction:</span> multi-step workflows increase execution risk</li>
+          <li><span class="bold">No standard API:</span> protocols/agents can’t orchestrate capital reliably</li>
+        </ul>
+        <div class="warning">
+          <span class="bold">What this blocks:</span> institutional-grade strategies, agent-managed vaults,
+          and scalable cross-rollup capital efficiency.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>What Gravitas is (and is not)</h2>
+        <p class="muted"><span class="bold">Not</span> a consumer dApp, not a DEX competitor, not a “bridge UI”.</p>
+        <p class="muted">
+          <span class="bold">Gravitas is core infrastructure:</span> a neutral capital flow layer that protocols,
+          vaults, and autonomous agents build on top of.
+        </p>
+        <div class="pill-row">
+          <span class="pill">No custody</span>
+          <span class="pill">Atomic outcomes</span>
+          <span class="pill">Policy constraints</span>
+          <span class="pill">Adapter architecture</span>
+        </div>
+        <p class="fine" style="margin-top:10px;">
+          This document intentionally avoids hype claims that create regulatory risk. It’s infrastructure.
+        </p>
+      </div>
+    </div>
+
+    <!-- SOLUTION -->
+    <div class="section card" id="solution">
+      <h2>The Gravitas solution</h2>
+      <p class="muted">
+        Gravitas introduces a capital orchestration layer that acts as the
+        <span class="bold">transport + policy + execution rail</span> for capital movement across DEXs and rollups.
+      </p>
+
+      <div class="section grid three" style="margin: 14px 0 0;">
+        <div class="card">
+          <h3>Atomic migration</h3>
+          <p class="muted">Move positions across execution venues with deterministic constraints (deadline, minOut, invariants).</p>
+        </div>
+        <div class="card">
+          <h3>Policy engine</h3>
+          <p class="muted">Slippage/deadline caps, safety checks, and deterministic rules enforced end-to-end.</p>
+        </div>
+        <div class="card">
+          <h3>SDK + integration</h3>
+          <p class="muted">Developer tooling for simulation + calldata construction for execution agents and protocols.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="bold">Why “Aladdin of DeFi” works:</span> Aladdin became the OS for TradFi portfolios by enabling
+        systematic allocation. Gravitas aims to be the OS for on-chain capital by standardizing movement + reallocation.
+      </div>
+    </div>
+
+    <!-- BUSINESS -->
+    <div class="section grid" id="business">
+      <div class="card">
+        <h2>Business model</h2>
+        <p class="muted">Multi-layered revenue design (not dependent on one fee):</p>
+        <ul>
+          <li><span class="bold">Infrastructure fees:</span> micro-bps on migrations / orchestration volume</li>
+          <li><span class="bold">B2B SDK / API:</span> premium access for high-volume protocols and operators</li>
+          <li><span class="bold">Partnership economics:</span> integrations with rollups / protocols</li>
+          <li><span class="bold">Treasury layer:</span> protocol-aligned capital operations (conservative, transparent)</li>
+          <li><span class="bold">Analytics:</span> aggregate flow metrics for ecosystem partners (non-PII)</li>
+        </ul>
+        <p class="fine">Token design can be introduced later once the infrastructure is proven in production.</p>
+      </div>
+
+      <div class="card">
+        <h2>Raise</h2>
+        <p class="muted">
+          Seeking <span class="bold">$750K–$1.5M pre-seed</span> to complete audits, ship multi-chain mainnet deployments,
+          onboard first institutional-grade partners, and build a small core team.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <div class="val">Q1 2026</div>
+            <div class="lab">Audit & hardening milestone</div>
+          </div>
+          <div class="stat">
+            <div class="val">Q2 2026</div>
+            <div class="lab">Initial mainnet deployments</div>
+          </div>
+          <div class="stat">
+            <div class="val">Multi-chain</div>
+            <div class="lab">L2/L3 expansion by design</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARTNERS -->
+    <div class="section card" id="partners">
+      <h2>Partners (post-round)</h2>
+      <p class="muted">
+        The plan is to formalize strategic partnerships after the round. Phoenix Trading is positioned as a
+        strategic R&D Web3 partner for research, engineering collaboration, and ecosystem access.
+      </p>
+
+      <div class="partner" style="margin-top:14px;">
+        <div class="avatar" title="Add partner image to assets/arian.jpg">
+          <!-- Put Arian image into your repo: /assets/arian.jpg -->
+          <img src="assets/arian.jpg" alt="Arian Amirpour (PhoenixAr)" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <div class="bold" style="font-size:16px;">Arian (PhoenixAr) Amirpour</div>
+          <div class="muted" style="margin-top:3px;">
+            Phoenix Trading Ent L.L.C · Muscat, Oman
+          </div>
+          <div class="muted" style="margin-top:6px;">
+            Strategic Partner (post-round) · R&D Web3 / decentralized tech
+          </div>
+          <div class="fine" style="margin-top:8px;">
+            Note: Contact details are shared directly in the data room / intro thread if required.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="section card" id="contact">
+      <h2>Founder & Contact</h2>
+      <p class="muted">
+        <span class="bold">Abdusamed Zelić</span> — Founder & Protocol Architect
+      </p>
+
+      <div class="pill-row">
+        <span class="pill">Infrastructure</span>
+        <span class="pill">DeFi / EVM</span>
+        <span class="pill">Protocol engineering</span>
+      </div>
+
+      <p style="margin-top:12px;">
+        GitHub: <a href="https://github.com/AbZe628/gravitas-protocol" target="_blank" rel="noopener">github.com/AbZe628/gravitas-protocol</a><br/>
+        LinkedIn: <a href="https://www.linkedin.com/in/abdusamed-zeli%C4%87-5b5526183?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener">linkedin.com/in/abdusamed-zelić</a>
+      </p>
+
+      <div class="callout">
+        If you want, I can generate a one-click <span class="bold">PDF export version</span> (print-optimized) and a shorter
+        200-word “VC hook” variant for email body.
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="section cta">
+      <h2>Next step</h2>
+      <p>
+        This is an infrastructure bet: build the rails for capital movement across rollups.
+        If you understand why Aladdin won in TradFi, you understand why this wins in DeFi.
+      </p>
+      <div class="row">
+        <div class="fine" style="color:rgba(255,255,255,0.72);">
+          Confidential · For investor review only
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn secondary" href="#overview">Back to top</a>
+          <a class="btn" href="https://github.com/AbZe628/gravitas-protocol" target="_blank" rel="noopener">View GitHub</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
