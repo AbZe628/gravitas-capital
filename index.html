@@ -302,10 +302,46 @@
       .section{ margin: 10px 0; }
       a{ color:#111827; text-decoration: none; }
     }
+
+    /* ===== One-click PDF button (ADDED) ===== */
+    .pdf-export-btn{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.95);
+      color: #ffffff;
+      border: 1px solid rgba(99,102,241,0.40);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      letter-spacing: -0.2px;
+    }
+    .pdf-export-btn:hover{ transform: translateY(-1px); }
+    .pdf-export-btn:active{ transform: translateY(0px); }
+
+    @media (max-width: 768px){
+      .pdf-export-btn{
+        left: 16px;
+        right: 16px;
+        bottom: 12px;
+      }
+    }
+    @media print{
+      .pdf-export-btn{ display:none !important; }
+    }
   </style>
 </head>
 
 <body>
+
+  <!-- PDF Export Button (ADDED) -->
+  <button class="pdf-export-btn" onclick="exportPDF()">
+    ⬇️ One-click PDF export
+  </button>
 
   <!-- Topbar -->
   <div class="topbar">
@@ -542,10 +578,6 @@
         LinkedIn: <a href="https://www.linkedin.com/in/abdusamed-zeli%C4%87-5b5526183?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener">linkedin.com/in/abdusamed-zelić</a>
       </p>
 
-      <div class="callout">
-        If you want, I can generate a one-click <span class="bold">PDF export version</span> (print-optimized) and a shorter
-        200-word “VC hook” variant for email body.
-      </div>
     </div>
 
     <!-- CTA -->
@@ -567,6 +599,13 @@
     </div>
 
   </div>
+
+  <!-- One-click PDF export (ADDED) -->
+  <script>
+    function exportPDF() {
+      window.print();
+    }
+  </script>
 
 </body>
 </html>
